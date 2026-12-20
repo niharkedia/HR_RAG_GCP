@@ -1,0 +1,32 @@
+[project]
+name = "hr-rag-gcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Nihar Kedia", email = "kedianihar852@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastembed>=0.10.0",
+    "google-cloud-storage>=3.18.2",
+    "langchain>=1.0,<2",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.0,<2",
+    "langchain-google-genai>=4.6.0",
+    "langchain-qdrant>=1.2.0",
+    "langchain-text-splitters>=1.2.0",
+    "langgraph>=0.2",
+    "pypdf>=7.4.1",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.4",
+    "python-pptx>=1.0.2",
+    "qdrant-client>=1.15.1",
+]
+
+[project.scripts]
+hr-rag-gcp = "hr_rag_gcp:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
