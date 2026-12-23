@@ -18,6 +18,8 @@ def create_search_tool(vector_store):
         top_chunks = rerank(question,candidates=candidates,top_n=config.TOP_K_RESULTS)
 
         return "\n\n".join(
-            
+            f"[Source:{c.metadata['source']}]\n{c.page_content}"  for c in top_chunks
         )
+    
+    return search_hr_policy
 
