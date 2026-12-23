@@ -3,7 +3,7 @@ import json
 from google.cloud import storage
 from langchain_core.documents import Document
 
-from src.hr_rag_gcp import config
+from src import config
 
 ## extract policies
 def extract_policy_category(text:str) ->str:
@@ -12,14 +12,14 @@ def extract_policy_category(text:str) ->str:
         if stripped.startswith("policy category"):
             return line.split(":",1)[1].strip()
         if stripped.startswith("category"):
-            return line.split(":,1")[1].strip()
-        return "Unknown"
+            return line.split(":",1)[1].strip()
+    return "Unknown"
 
 
 ## lod data from gcs
 def load_documents_from_gcs(
     bucket_name :str=config.GCS_BUCKET_NAME,
-    prefix:str = config.GCS_PREFIX,
+    prefix:str = config.PROCESSED_HR_PREFIX,
     )->list[Document]:
     client = storage.Client(project=config.PROJECT_ID)
     bucket=client.bucket(bucket_name)
@@ -34,7 +34,7 @@ def load_documents_from_gcs(
             metadata={
                 "source":record["source"],
                 "policy_category":record["policy_category"],
-                "gcs_path":record["gcs_path"]
+                "gcs_path":record["raw_gcs_path"]
             },
         ))
     return documents
@@ -43,7 +43,7 @@ def load_documents_from_gcs(
 
 def load_processed_documents_from_gcs(
     bucket_name :str=config.GCS_BUCKET_NAME,
-    prefixes:tuple[str,...] = {config.PROCESSED_HR_PREFIX,config.PROCESSED_NOISE_PREFIX}
+    prefixes:tuple[str,...] = (config.PROCESSED_HR_PREFIX,config.PROCESSED_NOISE_PREFIX)
     )->list[Document]:
     client = storage.Client(project=config.PROJECT_ID)
     bucket=client.bucket(bucket_name)
@@ -59,7 +59,7 @@ def load_processed_documents_from_gcs(
                 metadata={
                     "source":record["source"],
                     "policy_category":record["policy_category"],
-                    "gcs_path":record["gcs_path"]
+                    "gcs_path":record["raw_gcs_path"]
                 },
             ))
-        return documents
+    return documents

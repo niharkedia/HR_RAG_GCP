@@ -1,0 +1,23 @@
+from langchain.tools import tool
+from src import config
+from src.reranker import rerank
+from src.vector_store import get_retriever
+
+
+def create_search_tool(vector_store):
+
+    "Return a @tool function that searches + reranks the hr policy co""rpus"
+    @tool
+    def search_hr_policy(question:str)->str:
+        """
+        Search the HR policy documents for information about leave , work from home , 
+        probation , notice period , reimbursement,code of conduct,holidays,maternity/
+        paternity leave , travel expense , or the exit process."""
+        retriever=get_retriever(vector_store=vector_store,k=config.RERANK_CANDIDATE_K)
+        candidates= retriever.invoke(question)
+        top_chunks = rerank(question,candidates=candidates,top_n=config.TOP_K_RESULTS)
+
+        return "\n\n".join(
+            
+        )
+

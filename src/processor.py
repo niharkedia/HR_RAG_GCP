@@ -5,8 +5,8 @@ from google.cloud import storage
 from pptx import Presentation
 from pypdf import PdfReader
 
-from src.hr_rag_gcp import config
-from src.hr_rag_gcp.document_loader import extract_policy_category
+from src import config
+from src.document_loader import extract_policy_category
 
 logger = logging.getLogger(__name__)
 
@@ -17,11 +17,11 @@ _RAW_TO_PROCESSED = {
 
 def parse_pdf(raw_bytes:bytes)->str:
     reader = PdfReader(io.BytesIO(raw_bytes))
-    return "\n".json(page.extract_text() or ""for page in reader.pages)
+    return "\n".join(page.extract_text() or ""for page in reader.pages)
 
 def parse_docx(raw_bytes:bytes)->str:
     doc=DocxReader(io.BytesIO(raw_bytes))
-    return "\n".json(p.text  for p in doc.paragraphs)
+    return "\n".join(p.text  for p in doc.paragraphs)
 
 def parse_pptx(raw_bytes:bytes) ->str:
     prs = Presentation(io.BytesIO(raw_bytes))
@@ -29,11 +29,11 @@ def parse_pptx(raw_bytes:bytes) ->str:
     lines=[]
     for slide in prs.slides:
         if slide.shapes.title is not None:
-            lines.append(slides.shapes.title.text)
+            lines.append(slide.shapes.title.text)
         for shape in slide.shapes:
-           if shape.has_text_frame and shape != slide.shape.title:
-                lines.append(shape.has_text_frame.text) 
-    return "\n".json(lines)
+           if shape.has_text_frame and shape != slide.shapes.title:
+                lines.append(shape.text_frame.text) 
+    return "\n".join(lines)
 
 PARSERS = {".pdf": parse_pdf, ".docx": parse_docx,".pptx":parse_pptx}
 

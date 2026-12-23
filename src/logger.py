@@ -4,7 +4,7 @@ import os
 _CONFIGURED=False
 
 def configure_logging(level : "str | int |None"=None)->None:
-    global_CONFIGURED
+    global _CONFIGURED
     if _CONFIGURED:
         return
     logging.basicConfig(

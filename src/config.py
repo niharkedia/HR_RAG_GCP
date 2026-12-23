@@ -36,7 +36,7 @@ LANGSMITH_AGENT_ENVIRONMENT=os.getenv("LANGSMITH_AGENT_ENVIRONMENT")
 
 LLM_MODEL_NAME = os.getenv("LLM_MODEL_NAME","gemini-2.5-flash")
 
-EMBEDDING_MODEL_NAME=os.getenv("EMBEDDING_MODEL_NAME","jina-embedding-v2-base-en")
+EMBEDDING_MODEL_NAME=os.getenv("EMBEDDING_MODEL_NAME","jina-embeddings-v2-base-en")
 
 RERANKER_MODEL_NAME=os.getenv("RERANKER_MODEL_NAME","jina-reranker-v2-base-multilingual")
 
