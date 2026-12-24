@@ -20,14 +20,16 @@ def boostrap_collection(collection_name:str,ingest_fn)->None:
     upload_corpus_to_gcs()
     ingest_fn()
     
-def build_hr_assistant():
+def build_hr_assistant(*, use_local_memory: bool = True):
     from src.ingestion import ingest_hr_polices
 
     config.check_api_keys()
     boostrap_collection(config.QDRANT_COLLECTION_NAME,ingest_hr_polices)
 
     vector_store = load_vector_store(config.QDRANT_COLLECTION_NAME)
-    return create_hr_agents(llm_model(),[create_search_tool(vector_store)])
+    return create_hr_agents(
+        llm_model(), [create_search_tool(vector_store)], use_local_memory=use_local_memory
+    )
 
 
 def ask(agent,question:str,thread_id:str="default-session")->str:
@@ -38,4 +40,3 @@ def ask(agent,question:str,thread_id:str="default-session")->str:
 
     )
     return response["messages"][-1].text
-    

@@ -23,6 +23,6 @@ requests
 streamlit
 
 
-langgraph-cli
+langgraph-cli[inmem]
 
 langsmith
