@@ -22,8 +22,8 @@ def rerank(
             "model":config.RERANKER_MODEL_NAME,
             "query":query,
             "top_n":top_n,
-            "documents":[c for c in candidates],
-            "return documents":False
+            "documents":[c.page_content for c in candidates],
+            "return_documents":False
         },
         timeout=30,   
     )

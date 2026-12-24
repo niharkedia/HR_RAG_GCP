@@ -25,17 +25,18 @@ QDRANT_COLLECTION_NAME= os.getenv("QDRANT_COLLECTION_NAME")
 
 
 JINA_API_KEY = os.getenv("JINA_API_KEY")
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
 
 LANGSMITH_TRACING=os.getenv("LANGSMITH_TRACING")
 LANGSMITH_ENDPOINT=os.getenv("LANGSMITH_ENDPOINT")
 LANGSMITH_API_KEY=os.getenv("LANGSMITH_API_KEY")
-LANGSMITH_AGENT_ID=os.getenv("LANGSMITH_AGENT_ID")
+LANGSMITH_PROJECT=os.getenv("LANGSMITH_PROJECT")
 LANGSMITH_AGENT_ENVIRONMENT=os.getenv("LANGSMITH_AGENT_ENVIRONMENT")
 
 
 
-LLM_MODEL_NAME = os.getenv("LLM_MODEL_NAME","gemini-2.5-flash")
-
+LLM_MODEL_NAME = os.getenv("LLM_MODEL","gemini-3.5-flash-lite")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 EMBEDDING_MODEL_NAME=os.getenv("EMBEDDING_MODEL_NAME","jina-embeddings-v2-base-en")
 
 RERANKER_MODEL_NAME=os.getenv("RERANKER_MODEL_NAME","jina-reranker-v2-base-multilingual")
@@ -51,6 +52,7 @@ def check_api_keys()->None:
     missing=[
         name for name , value in[
             ("PROJECT_ID",PROJECT_ID),
+            ("GEMINI_API_KEY",GEMINI_API_KEY),
             ("JINA_API_KEY",JINA_API_KEY),
             ("QDRANT_URL",QDRANT_URL),
             ("QDRANT_API_KEY",QDRANT_API_KEY),
