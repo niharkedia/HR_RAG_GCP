@@ -26,3 +26,12 @@ streamlit
 langgraph-cli[inmem]
 
 langsmith
+
+litellm
+langchain-litellm
+langchain-openai
+openevals
+
+pydantic
+numpy
+google-cloud-modelarmor
