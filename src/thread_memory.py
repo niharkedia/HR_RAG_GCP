@@ -45,7 +45,7 @@ def input_text_for_screening(agent,question:str,thread_id:str)->str:
     turns = config.GUARDRAIL_HISTORY_TURNS
 
     if turns <=0 :
-        return 
+        return question
     
     try:
         state=agent.get_state(thread_Config(thread_id))
@@ -68,7 +68,4 @@ def input_text_for_screening(agent,question:str,thread_id:str)->str:
         if content:
             prior.append(content)
 
-        if not prior:
-            return question
-        
-        return "\n".join([*prior,question])
+    return "\n".join([*prior, question])

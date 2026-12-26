@@ -38,14 +38,21 @@ def ingest_hr_polices(force : bool =False)->None:
         logger.info("Collection '%s' already populated -skipping (use --force to rebuild)",name)
         return
     
+    if force:
+        process_raw_to_json()
     documents = load_documents_from_gcs()
+    if not documents and not force:
+        process_raw_to_json()
+        documents = load_documents_from_gcs()
+    if not documents:
+        raise RuntimeError("No processed HR policies found. Check the raw HR files in GCS.")
     chunks = split_documents_into_chunks(documents)
     build_vector_store(chunks,hybrid=True,collection_name=name)
     logger.info("Ingested %d HR document(s)-> %d chunk(s) into '%s'.",len(documents),len(chunks),name)
 
 def ingest_noisy_corpus(force:bool = False)->None:
     
-    name=config.QDRANT_COLLECTION_NAME
+    name=config.QDRANT_NOISY_COLLECTION_NAME
     if collection_exists(name) and not force:
         logger.info("Collection '%s' already populated -skipping (use --force to rebuild)",name)
         return 
@@ -87,4 +94,3 @@ def run_ingestion(force:bool=False,hr:bool=True,noisy:bool = True,upload:bool=Tr
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
     run_ingestion()
-    

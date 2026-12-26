@@ -53,8 +53,8 @@ TOP_K_RESULTS=5
 RERANK_CANDIDATE_K=12
 
 HR_POLICY_CATEGORIES={
-    "leave","Work from home","Probation","Notice Period","Reimbursement",
-    "code of conduct","Holidays","Maternity Paternity","Travel Expense","Exit Process"
+    "Leave","Work From Home","Probation","Notice Period","Reimbursement",
+    "Code of Conduct","Holidays","Maternity Paternity","Travel Expense","Exit Process"
 }
 
 RELEVANCE_THRESHOLD=0.35
