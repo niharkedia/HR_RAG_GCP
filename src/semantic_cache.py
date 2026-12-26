@@ -21,9 +21,6 @@ class SemanticCache:
         self.ttl_seconds = ttl_seconds
         self.embedding_model = get_embeddings()
         self.last_embedd : "tuple[str,np.ndarray] |None" =None 
-        # Structure to store cache entries:
-        # list of tuples: [(embedding, text, timestamp), ...]
-        self._cache = deque(maxlen=max_entries)
 
     def embed(self,question:str)->np.ndarray:
         if self.last_embedd is not None and self.last_embedd[0] == question:
@@ -70,13 +67,12 @@ class SemanticCache:
         return None
 
     
-def store(self , question : str , answer :str)->None:
-
-    self.entries.append(
-        {
-            "embedding":self.embed(question),
-            "question":question,
-            "answer":answer,
-            "stored_at":time.monotonic()
-        }
-    )
+    def store(self, question: str, answer: str) -> None:
+        self.entries.append(
+            {
+                "embedding": self.embed(question),
+                "question": question,
+                "answer": answer,
+                "stored_at": time.monotonic(),
+            }
+        )

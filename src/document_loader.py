@@ -5,14 +5,11 @@ from langchain_core.documents import Document
 
 from src import config
 
-## extract policies
-def extract_policy_category(text:str) ->str:
-    for line in text.splitlines()[:5]:
-        stripped = line.strip().lower()
-        if stripped.startswith("policy category"):
-            return line.split(":",1)[1].strip()
-        if stripped.startswith("category"):
-            return line.split(":",1)[1].strip()
+def extract_policy_category(text: str) -> str:
+    for line in text.lstrip("\ufeff").splitlines()[:5]:
+        label, separator, value = line.partition(":")
+        if separator and label.strip().lower() in {"policy category", "category"}:
+            return value.strip() or "Unknown"
     return "Unknown"
 
 
@@ -21,23 +18,7 @@ def load_documents_from_gcs(
     bucket_name :str=config.GCS_BUCKET_NAME,
     prefix:str = config.PROCESSED_HR_PREFIX,
     )->list[Document]:
-    client = storage.Client(project=config.PROJECT_ID)
-    bucket=client.bucket(bucket_name)
-
-    documents=[]
-    for blob in bucket.list_blobs(prefix=prefix):
-        if not blob.name.endswith(".json"):
-            continue
-        record = json.loads(blob.download_as_text())
-        documents.append(Document(
-            page_content=record["text"],
-            metadata={
-                "source":record["source"],
-                "policy_category":record["policy_category"],
-                "gcs_path":record["raw_gcs_path"]
-            },
-        ))
-    return documents
+    return load_processed_documents_from_gcs(bucket_name, (prefix,))
 
     
 
@@ -54,11 +35,17 @@ def load_processed_documents_from_gcs(
             if not blob.name.endswith(".json"):
                 continue
             record = json.loads(blob.download_as_text())
+            category = record.get("policy_category")
+            if prefix == config.PROCESSED_HR_PREFIX:
+                if not category or category == "Unknown":
+                    category = extract_policy_category(record["text"])
+                if category not in config.HR_POLICY_CATEGORIES:
+                    raise ValueError(f"Invalid HR category {category!r} in {blob.name}")
             documents.append(Document(
                 page_content=record["text"],
                 metadata={
                     "source":record["source"],
-                    "policy_category":record["policy_category"],
+                    "policy_category":category or "Unknown",
                     "gcs_path":record["raw_gcs_path"]
                 },
             ))

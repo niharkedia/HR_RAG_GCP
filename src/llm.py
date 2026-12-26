@@ -38,7 +38,7 @@ def get_router()->Router:
                 }
             ],
             num_retries=2,
-            fallback=[{PRIMARY_GROUP:[FALLBACK_GROUP]}],
+            fallbacks=[{PRIMARY_GROUP:[FALLBACK_GROUP]}],
         )
     return router_
 

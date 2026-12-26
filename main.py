@@ -5,7 +5,7 @@ def main():
     configure_logging()
     print("Connecting to the HR policy assistant")
     
-    agent=build_hr_assistant()
+    agent,cache =build_hr_assistant()
     print("Assistant ready! \n")
 
     demo_questions=[
@@ -20,7 +20,7 @@ def main():
         print("="*60)
         print("QUESTION:",q)
         print("="*60)
-        answer = ask(agent,q)
+        answer = ask(agent, cache, q)
         print("ANSWER:",answer)
         print("="*60)
         print()

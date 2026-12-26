@@ -6,8 +6,11 @@ from src import config
 JINA_RERANK_URL="https://api.jina.ai/v1/rerank"
 
 
-def rerank(
-    query:str,candidates:list , top_n:int=config.TOP_K_RESULTS)->list:
+def rerank(query: str, candidates: list, top_n: int = config.TOP_K_RESULTS) -> list:
+    return [doc for doc, _ in rerank_with_scores(query, candidates, top_n)]
+
+
+def rerank_with_scores(query: str, candidates: list, top_n: int = config.TOP_K_RESULTS) -> list:
     
     if not candidates:
         return []
@@ -31,4 +34,4 @@ def rerank(
     response.raise_for_status()
 
     ranked=response.json()["results"]
-    return [candidates[r["index"]] for r in ranked]
+    return [(candidates[r["index"]], r["relevance_score"]) for r in ranked]

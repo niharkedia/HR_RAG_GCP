@@ -3,4 +3,4 @@ from src.pipeline import build_hr_assistant
 
 configure_logging()
 
-graph = build_hr_assistant(use_local_memory=False)
+graph, _ = build_hr_assistant(checkpointer=False)
