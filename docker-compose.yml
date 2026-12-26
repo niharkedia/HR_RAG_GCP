@@ -1,0 +1,30 @@
+x-gcloud-adc: &gcloud-adc
+  - ${GCLOUD_CONFIG:-~/ .config/gcloud}:/root/.config/gcloud:ro
+
+servics:
+  app:
+    build: .
+    command: >
+      streamlit run app.py
+      --server.port=8501 --server.address=0.0.0.0 --server.headless=true
+      --server.enableCORS=false --server.enableXsrfProtection=false
+    port:
+      - "8501:8501"
+    env_file: [.env]
+    volumes: *gcloud-adc
+
+  ingest:
+    build: .
+    command: python ingest.py
+    env_file: [.env]
+    volumnes: *gcloud-adc
+    profiles: [tools]
+  
+
+  eval:
+    build: .
+    command: python -m evaluations.evaluations
+    env_file: [.env]
+    volumes: *gcloud-adc
+    profiles: [tools]
+

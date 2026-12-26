@@ -25,6 +25,12 @@ QDRANT_COLLECTION_NAME= os.getenv("QDRANT_COLLECTION_NAME")
 QDRANT_NOISY_COLLECTION_NAME = os.getenv("QDRANT_NOISY_COLLECTION_NAME", "hr_policies_noisy_demo")
 
 
+ALLOWED_EMPLOYEE_EMAILS={
+    e.strip() for e in os.getenv("ALLOWED_EMPLOYEE_EMAILS","").split(",") if e.strip()
+}
+
+
+
 JINA_API_KEY = os.getenv("JINA_API_KEY")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
 
@@ -53,8 +59,8 @@ TOP_K_RESULTS=5
 RERANK_CANDIDATE_K=12
 
 HR_POLICY_CATEGORIES={
-    "leave","Work from home","Probation","Notice Period","Reimbursement",
-    "code of conduct","Holidays","Maternity Paternity","Travel Expense","Exit Process"
+    "Leave","Work From Home","Probation","Notice Period","Reimbursement",
+    "Code of Conduct","Holidays","Maternity Paternity","Travel Expense","Exit Process"
 }
 
 RELEVANCE_THRESHOLD=0.35

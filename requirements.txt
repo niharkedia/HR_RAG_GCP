@@ -21,7 +21,7 @@ python-pptx
 requests
 
 streamlit
-
+Authlib
 
 langgraph-cli[inmem]
 
