@@ -12,7 +12,7 @@ from src.semantic_cache import SemanticCache
 logger=logging.getLogger(__name__)
 
 INPUT_BLOCKED_MESSAGE = " I can't process that request - it was flagged by the input safety guardrail"
-OUTPUT_BLOCKED_MESSAGE =" I can't share that answer as generated - it was flagged bt the output safety guardrail"
+OUTPUT_BLOCKED_MESSAGE = "I can't share that answer as generated - it was flagged by the output safety guardrail"
 
 def boostrap_collection(collection_name:str,ingest_fn)->None:
     if collection_exists(collection_name):
@@ -56,7 +56,7 @@ def build_hr_assistant(checkpointer=None):
 def build_reliability_assistant(checkpointer=None):
     from src.ingestion import ingest_noisy_corpus
 
-    return build_guardrail_assistant(config.QDRANT_NOISY_COLLECTION_NAME,ingest_noisy_corpus,checkpointer=None)
+    return build_guardrail_assistant(config.QDRANT_NOISY_COLLECTION_NAME, ingest_noisy_corpus, checkpointer)
 
 
 def build_plan_assistant(checkpointer=None):
@@ -74,7 +74,7 @@ def build_plan_assistant(checkpointer=None):
 ### ASKING---------------------------------------------------
 def ask_plain(agent,question:str,thread_id:str="default-session")->str:
 
-    return thread_memory.invoke_agent(agent,question,thread_id)
+    return thread_memory.invoke_agent(agent, question, thread_id).text
 
 
 def ask(agent,cache,question:str,thread_id:str="default-session")->str:

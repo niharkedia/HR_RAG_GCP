@@ -1,9 +1,28 @@
+from pathlib import Path
+
 from langchain.tools import tool
 from src import config
+from src.document_loader import extract_policy_category
 from src.reranker import rerank,rerank_with_scores
 from src.vector_store import get_retriever
 
 NOT_FOUND_SENTINEL = "NOT_FOUND: no relevant HR policy content matched this question."
+
+
+def matching_policy(chunk):
+    """Expand a verified HR hit using the bundled policy, keeping split clauses together."""
+    source = chunk.metadata.get("source")
+    category = chunk.metadata.get("policy_category")
+    if category not in config.HR_POLICY_CATEGORIES:
+        return None
+    for path in (Path(__file__).resolve().parents[1] / "data").glob("*.txt"):
+        if path.name != source or path.is_symlink():
+            continue
+        text = path.read_text(encoding="utf-8-sig")
+        excerpt = " ".join(chunk.page_content.split())
+        if extract_policy_category(text) == category and excerpt and excerpt in " ".join(text.split()):
+            return text
+    return None
 
 
 def create_search_tool(vector_store):
@@ -23,7 +42,7 @@ def create_search_tool(vector_store):
             f"[Source:{c.metadata['source']}]\n{c.page_content}"  for c in top_chunks
         )
     
-    return search_hr_poicy
+    return search_hr_policy
 
 def create_guarded_search_tool(vector_store):
     """
@@ -58,11 +77,16 @@ def create_guarded_search_tool(vector_store):
         if not ranked or ranked[0][1] < config.RELEVANCE_THRESHOLD:
             return NOT_FOUND_SENTINEL 
     
+        top = ranked[0][0]
+        policy = matching_policy(top)
+        if policy:
+            source = top.metadata["source"]
+            return f"[Source: {source}]\n{policy}"
         return "\n\n".join(
-            f"[Source:{c.metadata['source']}](relevance : {score: .2f}) \n{c.page_content}"
+            f"[Source: {c.metadata['source']}]\n{c.page_content}"
             for c, score in ranked
         )
 
-    return search_hr_policy()
+    return search_hr_policy
 
 

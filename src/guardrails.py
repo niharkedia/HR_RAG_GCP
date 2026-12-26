@@ -36,11 +36,11 @@ def check_with_model_armor(text:str , direction:str)->tuple[bool,str]:
         result= client.sanitize_user_prompt(request=request).sanitization_result
 
     else :
-        request = modelarmor_v1.SanitizeUserPromptRequest(
+        request = modelarmor_v1.SanitizeModelResponseRequest(
             name=model_armor_template(),
             model_response_data=data
         )
-        result= client.sanitize_user_prompt(request=request).sanitization_result
+        result = client.sanitize_model_response(request=request).sanitization_result
 
     blocked = result.filter_match_state == modelarmor_v1.FilterMatchState.MATCH_FOUND
     reason = "Model Armor Flagged this content." if blocked else "ok"
