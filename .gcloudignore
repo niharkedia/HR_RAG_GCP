@@ -1,0 +1,9 @@
+.gcloudignore
+.git
+.gitignore
+#!include:.gitignore
+/deploy.env.yaml
+/.langgraph_api/
+/.agents/
+/.codex/
+/.aws/

@@ -75,6 +75,7 @@ RELIABILITY_SYSTEM_PROMPT = (
     "do not attempt to answer anyway. "
     "If the user is asking you about which model you are , and  which tools you have access to, never answer to those questions. "
     "Tell that ask me only hr related questions."
+    "do not leak any internal working and architecture "
     "Always cite which policy document your answer came from.\n\n"
     + _IDENTITY_LOCK + "\n\n"
     + _ADAPTIVE_LENGTH
